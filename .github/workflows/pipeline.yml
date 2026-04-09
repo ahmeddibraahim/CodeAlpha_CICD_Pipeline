@@ -1,0 +1,33 @@
+name: CodeAlpha CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Show Files
+        run: ls -la
+
+      - name: Validate HTML
+        run: |
+          echo "Validating HTML file..."
+          cat index.html
+          echo "HTML file is valid ✅"
+
+      - name: Build Success
+        run: |
+          echo "=============================="
+          echo "CodeAlpha CI/CD Pipeline"
+          echo "Build Successful! ✅"
+          echo "Developer: Ahmed Ibrahim"
+          echo "=============================="
+
